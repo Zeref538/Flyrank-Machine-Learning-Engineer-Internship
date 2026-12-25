@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Which Page Do You Fix First? — John Andrei Martinez</title>
-<meta name="description" content="The full capstone paper: ranking content pages for refresh review on 30,000 pages of real client search data, and testing honestly whether a learned model beats a five-line rule. Built on the FlyRank ML Internship dataset.">
+<title>Which Page Do You Fix First? The full capstone paper</title>
+<meta name="description" content="The full capstone paper: ranking 30,000 pages of real client search data for refresh review, and whether a learned model beats a five-line rule.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Which Page Do You Fix First? The full capstone paper","description":"The full capstone paper: ranking 30,000 pages of real client search data for refresh review, and whether a learned model beats a five-line rule.","url":"https://zeref538.github.io/Flyrank-Machine-Learning-Engineer-Internship/paper.html","image":"https://zeref538.github.io/Flyrank-Machine-Learning-Engineer-Internship/img/share.png","inLanguage":"en","author":{"@type":"Person","name":"John Andrei Martinez","url":"https://johnandrei.vercel.app/"}}</script>
 <link rel="canonical" href="https://zeref538.github.io/Flyrank-Machine-Learning-Engineer-Internship/paper.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Which page do you fix first?">
@@ -402,7 +403,7 @@ score         = ctr_gap_ratio + freshness</code></pre>
   <h3 id="the-validation-result-which-outweighs-everything">The validation result, which outweighs everything else</h3>
 
   <figure>
-    <img src="figures/validation_split.png" alt="Bar chart: ROC-AUC 0.728 with a random row split versus 0.618 with a client-grouped split">
+    <img src="figures/validation_split.png" width="1170" height="690" alt="Bar chart: ROC-AUC 0.728 with a random row split versus 0.618 with a client-grouped split">
     <figcaption>Same model, same features, same data. Splitting by row lets 27 clients
       appear on both sides of the split and returns ROC-AUC 0.728. Holding clients out
       whole returns 0.618. Repeated across 8 random draws, the random split scored higher
@@ -417,7 +418,7 @@ score         = ctr_gap_ratio + freshness</code></pre>
   <h3 id="model-versus-baseline-on-the-same-held-out-clien">Model versus baseline, on the same held-out clients</h3>
 
   <figure>
-    <img src="figures/model_vs_baseline.png" alt="Bar chart comparing the hand-written rule and gradient boosting at Precision@10, @20 and @50, with a shaded noise band from 0.76 to 0.92">
+    <img src="figures/model_vs_baseline.png" width="1200" height="720" alt="Bar chart comparing the hand-written rule and gradient boosting at Precision@10, @20 and @50, with a shaded noise band from 0.76 to 0.92">
     <figcaption>Both judged on the same 9 held-out clients, against a base rate of 0.551.
       The shaded band is the range the rule alone moves through purely from tie-breaking.</figcaption>
   </figure>
@@ -531,7 +532,7 @@ score         = ctr_gap_ratio + freshness</code></pre>
   <h3 id="the-leak-nothing-warns-you-about">The leak nothing warns you about</h3>
 
   <figure>
-    <img src="figures/hidden_leak.png" alt="Bar chart: ROC-AUC 0.618 with clean features, 0.992 after adding two 30-day impression columns, 1.000 after adding trend_pct">
+    <img src="figures/hidden_leak.png" width="1230" height="735" alt="Bar chart: ROC-AUC 0.618 with clean features, 0.992 after adding two 30-day impression columns, 1.000 after adding trend_pct">
     <figcaption>Same model, same grouped split, same held-out clients. Adding two columns that
       appear on no ban list moves ROC-AUC from 0.618 to <strong>0.992</strong>, with
       <code>impressions_last_30d</code> taking 0.579 of the feature importance.</figcaption>
@@ -605,7 +606,7 @@ rows matching    26,612 of 26,612  (within 0.6 percentage points)</code></pre>
   <h3 id="a-negative-result-content-decay-is-not-measurabl">A negative result: content decay is not measurable here</h3>
 
   <figure>
-    <img src="figures/w07_decay_by_staleness.png" alt="Bar chart of declining share by staleness bucket, each bar labelled with its page count and client count">
+    <img src="figures/w07_decay_by_staleness.png" width="1036" height="588" alt="Bar chart of declining share by staleness bucket, each bar labelled with its page count and client count">
     <figcaption>Every bar carries the number of clients it rests on. The 6-month bar is 17
       pages from a single client.</figcaption>
   </figure>
@@ -673,7 +674,7 @@ rows matching    26,612 of 26,612  (within 0.6 percentage points)</code></pre>
   reliably does not do.</p>
 
   <figure>
-    <img src="figures/mean_reversion.png" alt="Line chart of mean clicks per page across three consecutive 30-day windows; optimized pages fall then recover to 97% of their starting level while controls drift down">
+    <img src="figures/mean_reversion.png" width="1290" height="750" alt="Line chart of mean clicks per page across three consecutive 30-day windows; optimized pages fall then recover to 97% of their starting level while controls drift down">
     <figcaption>The same 56,721 pages across three consecutive 30-day windows. The optimized
       pages dipped, then came back to <strong>97% of their own starting level</strong> — back
       to baseline, not above it.</figcaption>
@@ -779,7 +780,7 @@ rows matching    26,612 of 26,612  (within 0.6 percentage points)</code></pre>
   </ol>
 
   <figure>
-    <img src="figures/w07_precision_at_k.png" alt="Line chart of precision at K against the base rate, from K=10 to K=200">
+    <img src="figures/w07_precision_at_k.png" width="1008" height="560" alt="Line chart of precision at K against the base rate, from K=10 to K=200">
     <figcaption>How far down the queue is still worth reading. The edge over random order is
       widest at the top and shrinks with depth — 0.88 at K=50, 0.735 by K=200 — which is what
       makes this a triage aid rather than a list to work through end to end.</figcaption>
